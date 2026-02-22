@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShubhFitPro | Modern Fitness Tracker</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+
+    <!-- Custom CSS & JS -->
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon-container">
+                    <i class="fa-solid fa-dumbbell logo-icon"></i>
+                </div>
+                <span class="logo-text">ShubhFit<span class="highlight">Pro</span></span>
+            </div>
+
+            <ul class="nav-links">
+                <li class="nav-item active" data-target="dashboard">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li class="nav-item" data-target="workout-logger">
+                    <i class="fa-solid fa-list-check"></i>
+                    <span>Workout Logger</span>
+                </li>
+                <li class="nav-item" data-target="body-progress">
+                    <i class="fa-solid fa-weight-scale"></i>
+                    <span>Body Progress</span>
+                </li>
+                <li class="nav-item" data-target="calorie-calc">
+                    <i class="fa-solid fa-fire-flame-curved"></i>
+                    <span>Calorie Calc</span>
+                </li>
+                <li class="nav-item" data-target="calorie-tracker">
+                    <i class="fa-solid fa-utensils"></i>
+                    <span>Calorie Tracker</span>
+                </li>
+                <li class="nav-item" data-target="progress-chart">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Progress Chart</span>
+                </li>
+            </ul>
+
+            <!-- Social Links Footer -->
+            <div class="sidebar-socials">
+                <a href="https://instagram.com/shubh_94655" target="_blank" rel="noopener noreferrer"
+                    aria-label="Instagram" class="social-link instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://wa.me/919465533665" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"
+                    class="social-link whatsapp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/shubham-yadav1232" target="_blank" rel="noopener noreferrer"
+                    aria-label="LinkedIn" class="social-link linkedin">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+                <a href="https://github.com/shubhamyadav1232" target="_blank" rel="noopener noreferrer"
+                    aria-label="GitHub" class="social-link github">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+            </div>
+
+            <div class="sidebar-footer">
+                <button id="theme-toggle" class="theme-btn" aria-label="Toggle dark mode">
+                    <div class="theme-icon-wrapper">
+                        <i class="fa-solid fa-moon"></i>
+                        <i class="fa-solid fa-sun"></i>
+                    </div>
+                    <span>Theme</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active fade-in">
+                <header class="section-header">
+                    <div>
+                        <h2>Welcome back, <span id="dash-username" class="highlight-text">Athlete</span>!</h2>
+                        <p class="subtitle">Here's your fitness overview for today.</p>
+                    </div>
+                    <button id="edit-profile-btn" class="btn primary-btn"><i class="fa-solid fa-user-pen"></i> Edit
+                        Profile</button>
+                </header>
+
+                <div class="dashboard-grid">
+                    <!-- Weight Overview Card -->
+                    <div class="card glass-card stat-card">
+                        <div class="card-icon blue-gradient"><i class="fa-solid fa-weight-scale"></i></div>
+                        <div class="card-info">
+                            <h3>Current Weight</h3>
+                            <div class="stat-value"><span id="dash-current-weight">--</span> <span
+                                    class="unit">kg</span></div>
+                            <div class="stat-meta">Target: <span id="dash-target-weight">--</span> kg</div>
+                        </div>
+                    </div>
+
+                    <!-- BMI Card -->
+                    <div class="card glass-card stat-card">
+                        <div class="card-icon purple-gradient"><i class="fa-solid fa-heart-pulse"></i></div>
+                        <div class="card-info">
+                            <h3>Current BMI</h3>
+                            <div class="stat-value"><span id="dash-bmi">--</span></div>
+                            <div class="stat-meta"><span id="dash-bmi-status" class="status-badge">Enter profile
+                                    data</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Weekly Workouts Card -->
+                    <div class="card glass-card stat-card">
+                        <div class="card-icon green-gradient"><i class="fa-solid fa-calendar-check"></i></div>
+                        <div class="card-info">
+                            <h3>Weekly Workouts</h3>
+                            <div class="stat-value"><span id="dash-weekly-workouts">0</span></div>
+                            <div class="stat-meta">This week</div>
+                        </div>
+                    </div>
+
+                    <!-- Daily Calories Card -->
+                    <div class="card glass-card stat-card full-width-card span-2">
+                        <div class="card-icon orange-gradient"><i class="fa-solid fa-bowl-food"></i></div>
+                        <div class="card-info" style="flex: 1;">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 0.5rem;">
+                                <div>
+                                    <h3>Today's Calories</h3>
+                                    <div class="stat-value"><span id="dash-cal-consumed">0</span> <span class="unit">/
+                                            <span id="dash-cal-target">--</span> kcal</span></div>
+                                </div>
+                                <div class="stat-meta text-right"><span id="dash-cal-remaining">--</span> kcal left
+                                </div>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" id="dash-cal-progress" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Workout Logger Section -->
+            <section id="workout-logger" class="section">
+                <header class="section-header">
+                    <div>
+                        <h2>Workout Logger</h2>
+                        <p class="subtitle">Track your exercises, sets, and lift volume.</p>
+                    </div>
+                </header>
+
+                <div class="layout-grid">
+                    <div class="form-container glass-card">
+                        <h3><i class="fa-solid fa-plus-circle"></i> Add Exercise</h3>
+                        <form id="workout-form">
+                            <input type="hidden" id="workout-id">
+                            <div class="form-group">
+                                <label for="exercise-name">Exercise Name</label>
+                                <input type="text" id="exercise-name" placeholder="e.g., Barbell Bench Press" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="workout-sets">Sets</label>
+                                    <input type="number" id="workout-sets" min="1" placeholder="3" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="workout-reps">Reps</label>
+                                    <input type="number" id="workout-reps" min="1" placeholder="10" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="workout-weight">Weight (kg)</label>
+                                    <input type="number" id="workout-weight" min="0" step="0.5" placeholder="60"
+                                        required>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" id="workout-cancel" class="btn secondary-btn hidden">Cancel
+                                    Edit</button>
+                                <button type="submit" id="workout-submit" class="btn primary-btn"><i
+                                        class="fa-solid fa-check"></i> Save Workout</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="table-container glass-card">
+                        <div class="table-header">
+                            <h3><i class="fa-solid fa-clock-rotate-left"></i> Recent History</h3>
+                            <button id="clear-workouts" class="btn danger-btn small-btn"><i
+                                    class="fa-solid fa-trash"></i> Clear</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Exercise</th>
+                                        <th>S × R × W</th>
+                                        <th>Volume</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="workout-tbody">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="workout-empty-state" class="empty-state">
+                            <div class="empty-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+                            <p>No workouts recorded.</p>
+                            <span>Your history will appear here.</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Body Progress Section -->
+            <section id="body-progress" class="section">
+                <header class="section-header">
+                    <div>
+                        <h2>Body Progress</h2>
+                        <p class="subtitle">Track your physical measurements and changes.</p>
+                    </div>
+                </header>
+
+                <div class="layout-grid">
+                    <div class="form-container glass-card">
+                        <h3><i class="fa-solid fa-pen-ruler"></i> Log Measurements</h3>
+                        <form id="progress-form">
+                            <div class="form-group">
+                                <label for="progress-date">Date</label>
+                                <input type="date" id="progress-date" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="progress-weight">Weight (kg)</label>
+                                    <input type="number" id="progress-weight" step="0.1" placeholder="75.5" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="progress-chest">Chest (cm)</label>
+                                    <input type="number" id="progress-chest" step="0.1" placeholder="102" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="progress-waist">Waist (cm)</label>
+                                    <input type="number" id="progress-waist" step="0.1" placeholder="85" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="progress-arms">Arms (cm)</label>
+                                    <input type="number" id="progress-arms" step="0.1" placeholder="38" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn primary-btn full-width"><i class="fa-solid fa-save"></i>
+                                Save Progress</button>
+                        </form>
+                    </div>
+
+                    <div class="table-container glass-card">
+                        <div class="table-header">
+                            <h3><i class="fa-solid fa-timeline"></i> Measurement History</h3>
+                            <button id="clear-progress" class="btn danger-btn small-btn"><i
+                                    class="fa-solid fa-trash"></i> Clear</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Wt (kg)</th>
+                                        <th>Chest</th>
+                                        <th>Waist</th>
+                                        <th>Arms</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="progress-tbody">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="progress-empty-state" class="empty-state">
+                            <div class="empty-icon"><i class="fa-solid fa-tape"></i></div>
+                            <p>No measurements recorded.</p>
+                            <span>Log your first entry to see tracking.</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Calorie Calculator Section -->
+            <section id="calorie-calc" class="section">
+                <header class="section-header">
+                    <div>
+                        <h2>Calorie Calculator</h2>
+                        <p class="subtitle">Determine your macronutrient & caloric needs.</p>
+                    </div>
+                </header>
+
+                <div class="layout-grid">
+                    <div class="form-container glass-card">
+                        <h3><i class="fa-solid fa-sliders"></i> Your Details</h3>
+                        <form id="calorie-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="cal-age">Age</label>
+                                    <input type="number" id="cal-age" min="15" max="100" placeholder="25" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cal-gender">Gender</label>
+                                    <div class="select-wrapper">
+                                        <select id="cal-gender" required>
+                                            <option value="male">Male</option>
+                                            <option value="female">Female</option>
+                                        </select>
+                                        <i class="fa-solid fa-chevron-down select-icon"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="cal-weight">Weight (kg)</label>
+                                    <input type="number" id="cal-weight" step="0.1" placeholder="75" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cal-height">Height (cm)</label>
+                                    <input type="number" id="cal-height" placeholder="175" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="cal-activity">Activity Level</label>
+                                <div class="select-wrapper">
+                                    <select id="cal-activity" required>
+                                        <option value="1.2">Sedentary (office job, little/no exercise)</option>
+                                        <option value="1.375">Lightly Active (1-3 days/week)</option>
+                                        <option value="1.55" selected>Moderately Active (3-5 days/week)</option>
+                                        <option value="1.725">Very Active (6-7 days/week)</option>
+                                        <option value="1.9">Extra Active (physical job & hard exercise)</option>
+                                    </select>
+                                    <i class="fa-solid fa-chevron-down select-icon"></i>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn primary-btn full-width"><i
+                                    class="fa-solid fa-calculator"></i> Calculate Needs</button>
+                        </form>
+                    </div>
+
+                    <div class="results-container">
+                        <div id="cal-results" class="glass-card hidden">
+                            <div class="results-header">
+                                <h3><i class="fa-solid fa-fire"></i> Your Daily Calories</h3>
+                                <div class="bmr-badge">BMR: <span id="res-bmr">0</span> kcal</div>
+                            </div>
+
+                            <div class="result-box maintenance">
+                                <div class="result-icon"><i class="fa-solid fa-equals"></i></div>
+                                <div class="result-info">
+                                    <h4>Maintenance</h4>
+                                    <p>Maintain current weight</p>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div class="amount"><span id="res-maintenance">0</span> <small>kcal</small></div>
+                                    <button class="btn primary-btn small-btn mt-2"
+                                        onclick="setCalorieTarget('maintenance')">Set Goal</button>
+                                </div>
+                            </div>
+
+                            <div class="result-box fat-loss">
+                                <div class="result-icon"><i class="fa-solid fa-arrow-trend-down"></i></div>
+                                <div class="result-info">
+                                    <h4>Fat Loss</h4>
+                                    <p>-500 kcal deficit</p>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div class="amount"><span id="res-fatloss">0</span> <small>kcal</small></div>
+                                    <button class="btn primary-btn small-btn mt-2"
+                                        onclick="setCalorieTarget('fat-loss')">Set Goal</button>
+                                </div>
+                            </div>
+
+                            <div class="result-box muscle-gain">
+                                <div class="result-icon"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                                <div class="result-info">
+                                    <h4>Muscle Gain</h4>
+                                    <p>+300 kcal surplus</p>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div class="amount"><span id="res-musclegain">0</span> <small>kcal</small></div>
+                                    <button class="btn primary-btn small-btn mt-2"
+                                        onclick="setCalorieTarget('muscle-gain')">Set Goal</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Empty State for results -->
+                        <div id="cal-empty-state" class="glass-card empty-state-card">
+                            <div class="empty-icon"><i class="fa-solid fa-calculator"></i></div>
+                            <h3>Find your numbers</h3>
+                            <p>Fill out the form and calculate your optimal calorie targets based on the Mifflin-St Jeor
+                                equation.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Calorie Tracker Section -->
+            <section id="calorie-tracker" class="section">
+                <header class="section-header">
+                    <div>
+                        <h2>Daily Calorie Tracker</h2>
+                        <p class="subtitle">Log your meals and stay within your target.</p>
+                    </div>
+                </header>
+
+                <div class="layout-grid">
+                    <div class="form-container glass-card">
+                        <h3><i class="fa-solid fa-utensils"></i> Add Food</h3>
+                        <form id="food-form">
+                            <input type="hidden" id="food-id">
+                            <div class="form-group">
+                                <label for="food-name">Food / Meal Name</label>
+                                <input type="text" id="food-name" placeholder="e.g., Grilled Chicken Salad" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group" style="flex: 2;">
+                                    <label for="food-calories">Calories (kcal)</label>
+                                    <input type="number" id="food-calories" min="1" placeholder="350" required>
+                                </div>
+                                <div class="form-group" style="flex: 1;">
+                                    <label for="food-date">Date</label>
+                                    <input type="date" id="food-date" required>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" id="food-cancel" class="btn secondary-btn hidden">Cancel
+                                    Edit</button>
+                                <button type="submit" id="food-submit" class="btn primary-btn"><i
+                                        class="fa-solid fa-plus"></i> Add Entry</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="table-container glass-card">
+                        <div class="table-header">
+                            <h3><i class="fa-solid fa-list-ul"></i> Target Day Log <input type="date" id="log-view-date"
+                                    style="padding: 0.2rem 0.5rem; width: auto; margin-left: 10px; font-size: 0.9rem; margin-top:-2px;">
+                            </h3>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Food/Meal</th>
+                                        <th>Calories</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="food-tbody">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                                <tfoot>
+                                    <tr style="background: rgba(255,255,255,0.05); font-weight: bold;">
+                                        <td>Total</td>
+                                        <td id="food-total-cals">0 kcal</td>
+                                        <td></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                        <div id="food-empty-state" class="empty-state">
+                            <div class="empty-icon"><i class="fa-solid fa-apple-whole"></i></div>
+                            <p>No food logged for this day.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Progress Chart Section -->
+            <section id="progress-chart" class="section">
+                <header class="section-header">
+                    <div>
+                        <h2>Weight Progress Chart</h2>
+                        <p class="subtitle">Visualize your weight journey over time.</p>
+                    </div>
+                </header>
+
+                <div class="chart-container glass-card">
+                    <canvas id="weightChart"></canvas>
+                    <div id="chart-empty-state" class="empty-state hidden">
+                        <div class="empty-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <h3>No Data Available</h3>
+                        <p>Add at least one weight measurement in the Body Progress section to generate your chart.</p>
+                        <button class="btn primary-btn nav-redirect mt-4" data-target="body-progress">Add
+                            Measurement</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profile-modal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-user-gear"></i> User Profile</h3>
+                <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="profile-form">
+                <div class="form-group">
+                    <label for="profile-name">Name</label>
+                    <input type="text" id="profile-name" required placeholder="Your Name">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="profile-height">Height (cm)</label>
+                        <input type="number" id="profile-height" required placeholder="175">
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-target-weight">Target Weight (kg)</label>
+                        <input type="number" id="profile-target-weight" step="0.1" required placeholder="70.5">
+                    </div>
+                </div>
+                <button type="submit" class="btn primary-btn full-width mt-2">Save Profile</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+</body>
+
+</html>
